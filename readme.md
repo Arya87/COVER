@@ -8,6 +8,16 @@ Accepted at **AAAI 2027**.
 
 This repository contains the official implementation of COVER, built on TD-MPC2.
 
+## Abstract
+
+Model-based reinforcement learning (MBRL) combines predictions from learned world models with value estimates to select candidate action sequences through lookahead planning.
+However, repeatedly selecting and weighting high-scoring trajectories can amplify positive estimation errors, allowing spuriously optimistic candidates to steer subsequent planning iterations and degrade action selection.
+We identify and formalize this effect as **planning-induced optimism**, defined by positive expected estimation error among planner-weighted elites, and show that top-*k* selection can induce the bias from zero-mean candidate errors while MPPI weighting further amplifies it.
+To mitigate this bias, we propose **COVER** (Cross-Evaluated Value-Boundary Planning), which separates elite selection from weighting through disjoint value-head committees.
+COVER further calibrates head-wise elite support against replay-based return targets to softly attenuate candidates associated with optimistic residuals.
+Experiments on simulated benchmarks demonstrate improved sample efficiency and final performance over strong baselines.
+Real-robot manipulation experiments further show that COVER matches or exceeds the best baseline success rate while requiring the fewest human-in-the-loop interventions.
+
 ## Installation
 
 We recommend using the environment provided by TD-MPC2:
